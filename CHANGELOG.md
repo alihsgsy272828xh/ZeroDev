@@ -1,5 +1,46 @@
 # Changelog
 
+## 1.1.0 (2026-12-30)
+
+**Studio Suite (Settings → Studio Suite)**
+- **Live Sync + Staged Apply** — reads the live Roblox Studio place hierarchy, current selection and a viewport snapshot,
+  and lets you attach parts, scripts, models or the snapshot to the chat context. AI edits (and edits from the other
+  Studio Suite tools) are staged as reviewable batches with script hunks and instance operations; review the diff,
+  tick changes, then **Apply selected**, **Apply all** or **Undo** from the result. Failed changes stay in the queue with
+  their error and a **Retry** action, and every applied script change is read back to verify it.
+- **Undo Timeline** — applied batches and direct AI writes are recorded as checkpoints with visual diffs and
+  one-click rollback. Undo deletes newly created scripts, restores replaced script text verbatim, and reverses
+  instance operations when a backup was captured.
+- **Codebase Brain** — indexes scripts, hierarchy, remotes, DataStores and `require()` dependencies into a project map.
+  Includes a remote traffic map (senders, handlers, direction and risk), impact analysis for changing an instance,
+  script or remote, project-wide search and safe refactor suggestions that are only ever staged for review.
+- **UI Atelier (Prompt-to-UI)** — five screen recipes (login, shop, HUD, quests, reward), four locked palettes, a
+  brief auditor, sandboxed live previews and generated responsive Luau `ScreenGui` code with states, animation and
+  accessibility. Includes a curated **Bad vs Good** reference gallery with ten UI craft rules and a design history.
+  Generated screens are staged as a `LocalScript` for review before Studio is touched.
+- **Game Feel / Juice Studio** — analyses your game or script for feel signals and generates a procedural Roblox
+  module with the effect layers you pick: camera shake, hit-stop, pooled particle bursts, floating damage numbers,
+  screen flash, UI tweens, trails and sound cue hooks. Includes a before/after preview and stages as a `ModuleScript`.
+- **Game Forge (Template Forge)** — one-prompt playable game kits for obstacle courses, pet simulators, tycoons,
+  arena PvP and round arenas. Generates Luau scripts, UI, saving, monetization hooks, map and sound plans plus a Rojo
+  project, runs the generated tests through the bundled Luau runner, and stages files into Studio by scope.
+- **Asset Forge** — local procedural textures, skyboxes, SVG UI icons, VFX sprite sheets and synthesized WAV sounds,
+  generated from code with no copyrighted material. Exports are saved to the profile's Studio Suite folder and can be
+  previewed in place.
+- **Live Ops Copilot** — themed live-ops plans with daily and weekly quests, a headline event, store rotation, promo
+  codes, a 7-day calendar, markdown patch notes and a `LiveOpsConfig` Luau module that can be staged into Studio.
+- **Python → Luau** — a Python-to-Luau translator with a warnings panel (classes to metatables, comprehensions,
+  weighted random picks and more) and a ten-lesson field guide with side-by-side examples you can load into the
+  translator. Output can be staged as a `ModuleScript`, `Script` or `LocalScript`.
+
+**Agent and Studio integration**
+- The AI agent can use every Studio Suite tool through the local bridge and sees the attached Live Sync context, so
+  it can work from the real place hierarchy, selection and screenshots instead of guessing.
+- Studio Suite lives in its own **Studio Suite** group in Settings with Live Sync as the entry point and the other
+  seven tools as sub-tabs. Existing Settings tabs and labels are unchanged.
+- **Python → Luau** improvements: Python classes with `__init__` translate to metatable `.new` classes with colon
+  methods, list comprehensions translate inline, and `random.choices` with weights gets a faithful inline picker.
+
 ## 1.0.2 (2026-12-30)
 
 **In-app updater fix (Windows)**
