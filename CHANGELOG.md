@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.2.0 (2026-12-30)
+
+**Studio Suite**
+- **UI Atelier removed.** The UI Atelier panel, Settings row, generator recipes, IPC handlers, preload API, agent
+  tool and craft guide are gone. Game Feel, Game Forge, Asset Forge, Live Ops, Python → Luau, Live Sync and Codebase
+  Brain are unchanged, and Studio Suite now lists seven tools.
+- **Asset Forge rebuilt around a bundled real-asset library.** 777 licensed assets ship inside the app with a
+  machine-readable `manifest.json`, `CREDITS.md` and `LICENSES/`: 28 Poly Haven CC0 textures (1024² JPEG with
+  suggested Roblox Material/Color/Reflectance), 6 Poly Haven CC0 HDRIs converted to 512² cubemap faces with Lighting
+  mood presets, 80 Kenney CC0 particle sprites, 105 Kenney CC0 white UI icons, 79 game-icons.net CC BY 3.0 icons with
+  editable SVG sources and 256² PNGs, and 479 Kenney CC0 OGG sounds. Browse by kind, category, source and license,
+  search, preview images, play sounds, read author/license/attribution, copy attribution or usage notes, export files
+  and view the full credits.
+- **Asset Forge stages real Studio changes.** Textures update `Material`/`Color`/`Reflectance` on an existing part (or
+  create a `Forge` part) without any upload; skyboxes update the `Lighting` mood. With **Upload & stage**, files are
+  uploaded through Studio MCP's Open Cloud helper (approved upload folder + `asset:read`/`asset:write` scopes) and
+  staged as a `Texture`, a six-face `Sky` with `StarCount`, an `ImageLabel` or `Decal`, a `ParticleEmitter` on a host
+  part, or a `Sound`. Upload is also available to the AI through the `asset_forge` tool. When an upload is not
+  possible, Asset Forge stages nothing: it exports the real files and returns manual Studio steps instead.
+- **Live Sync panel refresh.** Reopening Live Sync after an AI tool or another panel stages changes now refreshes
+  the staged queue, so new changes appear without a manual refresh.
+
+**Agent and AI tools**
+- The `asset_forge` agent tool now exposes `catalog`, `search`, `info`, `export` and `apply` (including `upload` and
+  immediate `apply: true`) with the full bundled-library prompt and the rewritten `asset-forge` guide; icons, sprites
+  and sounds upload via Open Cloud or fall back to exported files with manual steps. `studio_stage` applies the staged
+  changes as before. The Studio Suite prompt and guides no longer mention UI Atelier.
+
 ## 1.1.0 (2026-12-30)
 
 **Studio Suite (Settings → Studio Suite)**
