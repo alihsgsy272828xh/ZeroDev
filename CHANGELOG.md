@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.2 (2026-12-30)
+
+**In-app updater fix (Windows)**
+- Fixed the silent in-app update failing to install: on Windows, Windows PowerShell exited immediately without running
+  the downloaded helper script when started as a detached process. The helper is now launched through a hidden
+  WScript wrapper that keeps running after ZeroDev quits.
+- The app waits for the helper to confirm it has started before closing. If the launcher fails, ZeroDev stays open,
+  reports the error and leaves the existing installation untouched.
+
 ## 1.0.1 (2026-12-30)
 
 **Bug fixes**
