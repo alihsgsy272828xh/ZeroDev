@@ -1,6 +1,30 @@
 # Changelog
 
-## Unreleased
+## 1.0.1 (2026-12-30)
+
+**Bug fixes**
+- ChatGPT OAuth sign-in now finishes reliably after the browser flow. The issued client ID is saved and reused,
+  concurrent or mismatched sign-in attempts are rejected without touching the existing account, model loading no
+  longer blocks sign-in, and accounts without direct-plan scope get a clear plan-usage notice.
+- The provider model selector now refreshes live models and falls back to the active model after a restart, so
+  connected providers no longer show an empty/default selection.
+- Send-acknowledgement fixes across ChatGPT, Claude, Gemini, Arena, GLM, Kimi, Qwen, Meta, Copilot, Freebuff, DeepSeek
+  and DOM-chat providers: cleared or replaced composers, new turns and native Stop are recognised, dead clicks report
+  an uncertain state instead of a false success, and ZeroDev's own sends no longer trigger user-send hooks. Qwen also
+  refuses to send while Stop is visible or when an image attachment was not staged.
+- macOS builds no longer report "ZeroDev is damaged": the Ed25519 integrity manifest is written before signing and
+  excludes Mach-O binaries and `_CodeSignature` folders, then is verified again after signing.
+- Setup, engine and bridge fixes for other machines: bundled Python is preferred, per-user Python packages work with
+  the embedded runtime, Linux/macOS dependency install switches the running app to its private venv, Python/package
+  detection is more reliable, and downloads handle redirects and failures without leaving partial files. The setup
+  smoke test now drives the real setup controls.
+- Local bridge runtime hardening: MCP server config validation, initialization timeouts/errors, manager lock and
+  state handling, restart errors, Studio reconnect/watch guards and disconnect-safe plugin HTTP handling.
+- Main-process stability: profile cleanup failures roll back cleanly, imported chats are sanitized, MCP connector
+  unmounts stop without persisting ephemeral ports, Discord RPC advances/reconnects correctly, and stale-profile,
+  agent-emit, notification and voice-token guards prevent post-switch errors.
+
+## 1.0.0 (2026-10-29)
 
 **In-app updates from GitHub Releases**
 - The packaged Windows app checks `https://api.github.com/repos/alihsgsy272828xh/ZeroDev/releases/latest`, accepts only
@@ -25,8 +49,6 @@
 - Missing, corrupt, legacy or over-8-MB preview GLBs, WebGL-unavailable launches and a lost GL context or failed frame
   during playback fall back to the contact sheet with a visible "Live playback unavailable" note and disabled transport
   controls; the player runs one rAF loop only while playing and visible and draws 0 frames while paused or hidden.
-
-## 1.0.0 (2026-10-29)
 
 **ZeroDev rebrand**
 - The app is now **ZeroDev**. Product name, window titles, installer and shortcut names, build artifact names, the
